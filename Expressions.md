@@ -7,7 +7,7 @@ Expressions are a tree structure that can be traversed and evaluated.
 `evaluate` takes a `namespace` argument for looking up column references.
 It returns a `Column` object containing the computed data.
 
-## alias
+### alias
 
 Returns a default name for the column in case the user does not specify one.
 
