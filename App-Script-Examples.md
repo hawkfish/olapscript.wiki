@@ -32,8 +32,8 @@ function testNarrow(sourceName, targetName) {
 Here is what happens:
 
 * The `fromSheet` method takes the original sheet and turns it into an `OLAPScript` `Table`;
-* The `select` method takes an `Array` of `Objects`, each of which has an expression (`expr`) and an name (`as`);
-* The `where` method takes a predicate expression `FuncExpr` that returns `true` for the rows that should be kept;
+* The `select` method takes an `Array` of `Objects`, each of which has an expression (`expr`) and a column name (`as`). The expressions in this case are all column reference expressions (`RefExpr`) that refer to the names of the `Table` and the names are the names you want for your new table.
+* The `where` method takes a predicate expression `FuncExpr` that returns `true` for the rows that should be kept. The `FuncExpr` can take any JavaScript function for its first argument, and it takes an array of expressions that will become the function's arguments.
 * the `toSheet` method then overwrites the target with the `Table` contents.
 
 You can then use the new table for further processing, such as driving a targeted mail campaign.
