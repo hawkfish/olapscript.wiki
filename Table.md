@@ -111,3 +111,17 @@ which greatly reduces data copying.
 Implements the SQL `LIMIT`/`OFFSET` operation.
 This reduces the number of rows to the given `LIMIT` count,
 starting from the `OFFSET` position (default 1).
+
+## Utilities
+
+There are a number of utility methods attached to the class.
+
+### Normalisation
+
+Many of the argument types (especially expressions) have an overly complex structure at times.
+To make it easier on the user, there are several methods that can infer missing parts of structures:
+
+* `normaliseExpr` will expand single arguments to `Arrays and even convert anything without an `evaluate` method to a `ConstExpr`
+* `normaliseBinding` will convert an expression to a binding by inferring the `as` from the `alias` and then normalise the expression itself.
+* `normaliseAggr` performs normalisation on an aggregate function arguments and makes sure they are an `Array`.
+* `normaliseOrder` converts expressions into ordering specifications with default values and normalises the expression. 
