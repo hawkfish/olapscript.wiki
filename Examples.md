@@ -1,1 +1,0 @@
-* [App Script Examples](https://github.com/hawkfish/olapscript/wiki)
