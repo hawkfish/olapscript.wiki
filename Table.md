@@ -25,7 +25,7 @@ called the `selection`.
 * When a `Table` is filtered, the result has the same data but a smaller `selection` list.
 * When a `Table` is sorted, the result again has the same data, but the `selection` has been reordered.
 
-## Operations
+## Relational Operations
 
 All the `Table` operations take an existing table as input and produce a new one as output.
 This lets us create natural-looking data pipelines:
@@ -43,23 +43,15 @@ Table.fromSheet(<source sheet>)
      .toSheet(<target sheet>);
 ```
 
-### fromSheet
-
-Create a Table from a given Google App Script `Sheet`.
-
-### fromRows
-
-Create a Table from an `Array` of row `Object`s
-
-### toSheet
-
-Write a Table out to a given Google App Script `Sheet`.
-
 ### select
 
 `select` creates a new `Table` from the current one by evaluating a list of expressions
 `select ` is intended to look like the `SELECT` clause in SQL, but has less functionality.
 For example, to implement aggregation you need to explicitly use the `groupby` operation.
+
+### fromRows
+
+Create a Table from an `Array` of row `Object`s
 
 ### where
 
@@ -111,6 +103,97 @@ which greatly reduces data copying.
 Implements the SQL `LIMIT`/`OFFSET` operation.
 This reduces the number of rows to the given `LIMIT` count,
 starting from the `OFFSET` position (default 1).
+
+## Apps Script Operations
+
+### fromSheet
+
+Create a Table from a given Google App Script `Sheet`:
+
+```js
+const app = SpreadsheetApp;
+const ss = app.getActiveSpreadsheet();
+const options = {};
+const table = Table.fromSheet(ss.getSheetByName("My Sheet"), options);
+```
+
+The currently supported options are:
+
+| Name  | Description | Default |
+| :---- | :---------- | ------: |
+| limit | The maximum number of rows to read | Inf |
+
+### toSheet
+
+Write a Table out to a given Google App Script `Sheet`.
+This replaces the contents of the given sheet with the `Table`.
+
+```js
+const app = SpreadsheetApp;
+const ss = app.getActiveSpreadsheet();
+table.toSheet(ss.getSheetByName("My Sheet"));
+```
+
+### tables
+
+Returns a table containing the tables in a Spreadsheet.
+This is designed to look like PostgreSQL's `information_schema.tables` table,
+but is restricted to a single Spreadsheet.
+The Spreadsheet plays the role of the schema.
+
+```js
+const app = SpreadsheetApp;
+const ss = app.getActiveSpreadsheet();
+const table = Table.tables(ss);
+```
+
+The returned columns are:
+
+| Column | Description | Type | Example |
+|:---|:---|:---|:---|
+| `table_catalog` |The SpreadsheetApp the table belongs to. Not yet implemented.| `VARCHAR` | `null` |
+| `table_schema` |The Spreadsheet the Sheet belongs to.| `string` | `'My Project'` |
+| `table_name` |The name of the Sheet.| `string ` | `'My Sheet'` |
+| `table_type` |The type of table. One of: `BASE TABLE`, `LOCAL TEMPORARY`, `VIEW`.| `VARCHAR` | `'BASE TABLE'` |
+| `self_referencing_column_name` |Unused.| `VARCHAR` | `null ` |
+| `reference_generation` | Unused.| `VARCHAR` | `null ` |
+| `user_defined_type_catalog` | Unused.| `VARCHAR` | `null ` |
+| `user_defined_type_schema` | Unused.| `VARCHAR` | `null ` |
+| `user_defined_type_name` | Unused.| `VARCHAR` | `null ` |
+| `is_insertable_into` |`YES` if the table is insertable into, `NO` if not | `VARCHAR` | `'YES'` |
+| `is_typed` |`YES` if the table is a typed table, `NO` if not.| `VARCHAR` | `'NO'` |
+| `commit_action` | Unused.| `VARCHAR` | `'NO'` |
+
+### columns
+
+Returns a table containing the columns in a Spreadsheet.
+This is designed to look like PostgreSQL's `information_schema.columns` table,
+but is restricted to a single Spreadsheet.
+The Spreadsheet plays the role of the schema.
+
+```js
+const app = SpreadsheetApp;
+const ss = app.getActiveSpreadsheet();
+const table = Table.columns(ss);
+```
+
+The returned columns are:
+
+| Column | Description | Type | Example |
+|:---|:---|:---|:---|
+| `table_catalog` |Name of the SpreadsheetApp containing the table. Not yet implemented.| `VARCHAR` | `null` |
+| `table_schema` |Name of the Spreadsheet containing the table.| `VARCHAR` | `'My Project'` |
+| `table_name` |Name of the table.| `VARCHAR` | `'My Sheet'` |
+| `column_name` |Name of the column. | `VARCHAR` | `'Address'` |
+| `ordinal_position` |Ordinal position of the column within the table (count starts at 1). | `INTEGER` | `5` |
+| `column_default` |Default expression of the column. Unused.|`VARCHAR`| `null` |
+| `is_nullable` |`YES` if the column is possibly nullable, `NO` if it is known not nullable.|`VARCHAR`| `'YES'` |
+| `data_type` |Data type of the column.|`string`| `'number'` |
+| `character_maximum_length` |Unused.|`INTEGER`| `null` |
+| `character_octet_length` |Unused.|`INTEGER`| `null` |
+| `numeric_precision` |Unused.|`INTEGER`| `null` |
+| `numeric_scale` | Unused.|`INTEGER`| `null ` |
+| `datetime_precision` | Unused.|`INTEGER`| `null ` |
 
 ## Utilities
 
