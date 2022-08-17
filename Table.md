@@ -49,9 +49,33 @@ Table.fromSheet(<source sheet>)
 `select ` is intended to look like the `SELECT` clause in SQL, but has less functionality.
 For example, to implement aggregation you need to explicitly use the `groupby` operation.
 
+### unnest
+
+`unnest` takes a single column containing `Array` values and expands the values to be on separate rows.
+Each new row contains all the other column values from the original row, plus one of the `Array` values.
+This means that if an `Array` is empty, the row will be deleted.
+
 ### fromRows
 
 Create a Table from an `Array` of row `Object`s
+
+### unionAll
+
+Unions two tables together without removing duplicates.
+Unions can match columns either by position (the default) or by name.
+
+```js
+const input1 = Table.fromRows(alice1);
+const input2 = Table.fromRows(alice2);
+const options = {by: 'name'};
+const unions = input1.unionAll(input2, options);
+```
+
+Supported options:
+
+| Name | Type  | Description | Values |
+| :--- | :---- |:---------- | :----- |
+| by   | string | How to match columns | `'position'`, `'name'` |
 
 ### where
 
@@ -61,12 +85,6 @@ For example, it only applies filtering, so to implement a join, you need to expl
 
 SQL also has filtering clauses for aggregate results (`HAVING`) and windowing results (`QUALIFY`),
 but a filter is a filter, so `Table` has `having` and `qualify` methods that are just aliases for `where`.
-
-### unnest
-
-`unnest` takes a single column containing `Array` values and expands the values to be on separate rows.
-Each new row contains all the other column values from the original row, plus one of the `Array` values.
-This means that if an `Array` is empty, the row will be deleted.
 
 ### equiJoin
 
@@ -119,9 +137,9 @@ const table = Table.fromSheet(ss.getSheetByName("My Sheet"), options);
 
 The currently supported options are:
 
-| Name  | Description | Default |
-| :---- | :---------- | ------: |
-| limit | The maximum number of rows to read | Inf |
+| Name  | Type | Description | Default |
+| :---- | :--- | :---------- | ------: |
+| limit | number | The maximum number of rows to read | Inf |
 
 ### toSheet
 
