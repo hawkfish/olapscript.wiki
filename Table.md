@@ -92,6 +92,45 @@ but a filter is a filter, so `Table` has `having` and `qualify` methods that are
 are AND-ed and involve equality of key pairs, one from each table.
 This is the most common kind of join, and is used for looking up data,
 or connecting tables with primary/foreign key matches.
+It is typically implemented using a hash table for the _build_ side using the keys
+and then looking up those keys using the corresponding expressions from the _probe_ side.
+
+The keys are an array of expression pairs.
+Each pair is an object with `build` and `probe` keys, whose values are expressions.
+
+Supported options:
+
+| Name | Type   | Description | Values |
+| :--- | :----- |:----------- | :----- |
+| type | string | Join type   | `'inner'` (default), `'left'`, `'right'`, `'full'` |
+
+The default inner join will only return matches from both tables.
+A  _left_ (outer)join will return all values from the left (probe) table,
+filling in `null`s for the missing right (build) table.
+A _right_ (outer) join does the opposite and a _full_ (outer) join
+will do both and have all rows from both tables.
+
+One common application is to add data to a table in a star schema.
+For example, you might have a list of users (generally called a _dimension_ table)
+containing names, addresses and emails,
+and their sales data (generally called a _fact_ table)
+containing their ids.
+To attach user names to sales records (for billing or an email campaign)
+you would want to look up the user data for each sale using a join:
+
+```sql
+SELECT email
+FROM Sales, Users ON Sales.uid = Users.id
+WHERE Date > CURRENT_DATE() - INTERVAL 1 WEEK;
+```
+
+To express the join portion of this query, you would write:
+
+```js
+const dimension = Table.fromSheet(customersSheet);
+const facts = Table.fromSheet(salesSheet);
+const joined = dimension.equiJoin(salesSheet, {build: new RefExpr('id'), probe: new RefExpr('uid')});
+```
 
 ### groupby
 
