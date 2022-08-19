@@ -1,4 +1,4 @@
-Here are some examples of using the OLAPScript objects for various App Script tasks.
+Here are some examples of using the OLAPScript objects for various Apps Script tasks.
 
 ## Extracting a Subset of a Sheet
 
