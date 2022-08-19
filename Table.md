@@ -126,7 +126,7 @@ starting from the `OFFSET` position (default 1).
 
 ### fromSheet
 
-Create a Table from a given Google App Script `Sheet`:
+Create a Table from a given Google Apps Script `Sheet`:
 
 ```js
 const app = SpreadsheetApp;
@@ -143,7 +143,7 @@ The currently supported options are:
 
 ### toSheet
 
-Write a Table out to a given Google App Script `Sheet`.
+Write a Table out to a given Google Apps Script `Sheet`.
 This replaces the contents of the given sheet with the `Table`.
 
 ```js
