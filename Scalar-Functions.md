@@ -28,6 +28,17 @@ To treat `null`s as simple values, use the _distinct_ comparators.
 | `isnull(a)` | Tests for `null`. |
 | `isnotdistinct(a)` | Tests not `null`. |
 
+## Casting
+
+Casting is essentially a mapping operation using the class as the function performing the cast.
+For simple scalars such as `String` and `Number`, this is straightforward.
+For more complex `Object`s such as `Array` and `Date` require special handling, 
+but the `cast` function will handle them correctly. 
+
+| Name  | Description |
+| :---- | :---------- |
+| `cast(v, t)` | Converts `v` to type `t`.  Note that this will throw for invalid casts. |
+
 ## String Functions
 
 | Name  | Description |
