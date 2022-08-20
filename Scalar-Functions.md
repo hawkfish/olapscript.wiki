@@ -8,7 +8,25 @@ Unless otherwise noted, any `null` argument will produce a `null`result.
 | :-------- | :---------- |
 | `and(a, b, ...)` | Nary AND    |
 | `or(a, b, ...)`  | Nary OR.    |
-| `not9a)` | Negation.   |
+| `not(a)` | Negation.   |
+
+## Comparison Functions
+
+In SQL, comparing any value to `null` produces `null`, not `true` or `false`.
+To treat `null`s as simple values, use the _distinct_ comparators.
+
+| Function  | Description |
+| :-------- | :---------- |
+| `eq(a, b)` | Tests for equality. |
+| `ne(a, b)` | Tests for inequality. |
+| `lt(a, b)` | Tests for less than. |
+| `le(a, b)` | Tests for less than or equal. |
+| `gt(a, b)` | Tests for greater than. |
+| `ge(a, b)` | Tests for greater than or equal. |
+| `isnotdistinct(a, b)` | Tests for equality, including `null`. |
+| `isnotdistinct(a, b)` | Tests for inequality, including `null`. |
+| `isnull(a)` | Tests for `null`. |
+| `isnotdistinct(a)` | Tests not `null`. |
 
 ## String Functions
 
