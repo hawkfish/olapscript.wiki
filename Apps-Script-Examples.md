@@ -37,3 +37,49 @@ Here is what happens:
 * the `toSheet` method then overwrites the target with the `Table` contents.
 
 You can then use the new table for further processing, such as driving a targeted mail campaign.
+
+## Finding missing values
+
+When data is entered by hand into spreadsheets, there are always data entry errors (there is research to back up this extreme claim!)
+A common kind of error is that a dimension table is "missing" a dimension, like a name.
+Often the name is just misspelled.
+
+In SQL, this searchwould look like:
+
+```sql
+SELECT  DISTINCT name
+FROM    t1
+WHERE   NOT EXISTS (
+  SELECT  NULL
+  FROM    t2
+  WHERE   t2.name = t1.name
+)
+```
+
+To find values that are in one table but not another, you can use a _left join_ followed by a filter
+
+```js
+// Make expressions to refer to the columns
+const name = new RefExpr("name");
+const name2 = new RefExpr("name2");
+
+// Read the data for sheet1
+const t1 = Table.fromSheet("sheet1")
+  // Keep only the name column
+  .select([{expr: name}]);
+
+// Read the data from sheet2 
+const t2 = Table.fromSheet("sheet2")
+  // keep only the name column renamed to "name2"
+  .select([{expr: name, as: "name2"});
+
+// Build the list of unique missing names from t1
+const missing = t1
+  // A left join keeps any unmatched rows from the left (probe, t1) side
+  // by filling in nulls for the right (build, t2) side columns
+  .equiJoin(t2, {probe: name, build: name2}, {type: 'left'})
+  // We can then filter it down to the name2 values that are null
+  .where(new FuncExpr(Expr.isnull, args: [name2]))
+  // And remove the duplicates
+  .groupBy(name);
+```
