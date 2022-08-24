@@ -23,7 +23,7 @@ function testNarrow(sourceName, targetName) {
         {expr: new RefExpr('City'), as: 'city'}, 
         {expr: new RefExpr('ZIP'), as: 'ZIP'},
       ])
-      .where(new FuncExpr((zip, param) => zip == param, [new RefExpr('ZIP'), 10036]))
+      .where(new Expr.eq([new RefExpr('ZIP'), 10036]))
       .toSheet(target);
 
 }
