@@ -71,7 +71,7 @@ const t1 = Table.fromSheet("sheet1")
 // Read the data from sheet2 
 const t2 = Table.fromSheet("sheet2")
   // keep only the name column renamed to "name2"
-  .select([{expr: name, as: "name2"});
+  .select([{expr: name, as: "name2"}]);
 
 // Build the list of unique missing names from t1
 const missing = t1
