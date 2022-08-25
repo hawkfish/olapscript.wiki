@@ -15,6 +15,7 @@ function testNarrow(sourceName, targetName) {
   if (target == null) {
     target = ss.insertSheet(targetName);
   }
+
   Table.fromSheet(source)
        .select([
         {expr: new RefExpr("Customer Name"), as: "Name"}, 
@@ -23,9 +24,8 @@ function testNarrow(sourceName, targetName) {
         {expr: new RefExpr('City'), as: 'city'}, 
         {expr: new RefExpr('ZIP'), as: 'ZIP'},
       ])
-      .where(new Expr.eq([new RefExpr('ZIP'), 10036]))
+      .where(new FuncExpr(Expr.eq, [new RefExpr('ZIP'), 10036]))
       .toSheet(target);
-
 }
 ```
 
@@ -44,15 +44,15 @@ When data is entered by hand into spreadsheets, there are always data entry erro
 A common kind of error is that a dimension table is "missing" a dimension, like a name.
 Often the name is just misspelled.
 
-In SQL, this searchwould look like:
+In SQL, this search would look like:
 
 ```sql
 SELECT  DISTINCT name
-FROM    t1
+FROM    sales
 WHERE   NOT EXISTS (
   SELECT  NULL
-  FROM    t2
-  WHERE   t2.name = t1.name
+  FROM    customers
+  WHERE   customers.name = sales.name
 )
 ```
 
@@ -64,22 +64,22 @@ const name = new RefExpr("name");
 const name2 = new RefExpr("name2");
 
 // Read the data for sheet1
-const t1 = Table.fromSheet("sheet1")
+const sales = Table.fromSheet(salesSheet)
   // Keep only the name column
   .select([{expr: name}]);
 
-// Read the data from sheet2 
-const t2 = Table.fromSheet("sheet2")
-  // keep only the name column renamed to "name2"
+// Read the data from sheet2
+const customers = Table.fromSheet(customerSheet)
+  // keep only the "name" column renamed to "name2"
   .select([{expr: name, as: "name2"}]);
 
-// Build the list of unique missing names from t1
-const missing = t1
-  // A left join keeps any unmatched rows from the left (probe, t1) side
-  // by filling in nulls for the right (build, t2) side columns
-  .equiJoin(t2, {probe: name, build: name2}, {type: 'left'})
+// Build the list of unique missing names from sales
+const missing = sales
+  // A left join keeps any unmatched rows from the left (probe, sales) side
+  // by filling in nulls for the right (build, customers) side columns
+  .equiJoin(customers, {probe: name, build: name2}, {type: 'left'})
   // We can then filter it down to the name2 values that are null
-  .where(new FuncExpr(Expr.isnull, args: [name2]))
+  .where(new FuncExpr(Expr.isnull, [name2]))
   // And remove the duplicates
   .groupBy(name);
 ```
