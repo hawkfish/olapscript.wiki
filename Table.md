@@ -97,6 +97,7 @@ and then looking up those keys using the corresponding expressions from the _pro
 
 The keys are an array of expression pairs.
 Each pair is an object with `build` and `probe` keys, whose values are expressions.
+The keys `left` and `right` can also be used as aliases for `probe` and `build` (resp.).
 
 Supported options:
 
