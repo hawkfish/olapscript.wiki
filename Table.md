@@ -178,7 +178,19 @@ The currently supported options are:
 
 | Name  | Type | Description | Default |
 | :---- | :--- | :---------- | ------: |
-| limit | number | The maximum number of rows to read | Inf |
+| top   | number | The first row to read (one-based) | `1` |
+| left  | number | The first column to read (one-based) | `1` |
+| limit | number | The maximum number of rows to read | `getLastRow() - 1` |
+| width | number | The number of columns to read | `getLastColumn()` |
+| header | number | The header row (`null` for the first data row being the header) | `null` |
+| headerCount | number | The number of header rows (`0` for no header) | `1` |
+| columns | Array | Caller-specified column names (only used when `headerCount` is `0`). | `['F1',..., 'F' + width]` |
+
+If `header` is unspecified (`null`) then the first row is taken to be the header row
+and `top` is incremented by `headerCount`.
+If there is no header (`headerCount` set to `0`) then `columns` is used instead.
+If there are multiple header rows, then each column name is made by concatenating all the
+non-empty values in the header cells, separated by spaces. 
 
 ### toSheet
 
