@@ -193,6 +193,24 @@ If there is no header (`headerCount` set to `0`) then `columns` is used instead.
 If there are multiple header rows, then each column name is made by concatenating all the
 non-empty values in the header cells, separated by spaces. 
 
+`fromSheet` also provides column name de-duplication by adding numbers to the end of duplicate column names:
+
+| Original | Renamed |
+| :------- | :------ |
+| Name | Name |
+| Last | Last |
+| Age | Age |
+| Name | _Name 2_ |
+
+The de-duplication will not overwrite existing column names:
+
+| Original | Renamed |
+| :------- | :------ |
+| Name | Name |
+| Name 2 | Name 2 |
+| Age | Age |
+| Name | _Name 3_ |
+
 ### toSheet
 
 Write a Table out to a given Google Apps Script `Sheet`.
