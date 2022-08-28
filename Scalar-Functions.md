@@ -23,6 +23,7 @@ To treat `null`s as simple values, use the _distinct_ comparators.
 | `le(a, b)` | Tests for less than or equal. |
 | `gt(a, b)` | Tests for greater than. |
 | `ge(a, b)` | Tests for greater than or equal. |
+| `between(x, a, b)` | Tests whether `x` is between `a` and `b` (inclusive) |
 | `isnotdistinct(a, b)` | Tests for equality, including `null`. |
 | `isnotdistinct(a, b)` | Tests for inequality, including `null`. |
 | `isnull(a)` | Tests for `null`. |
