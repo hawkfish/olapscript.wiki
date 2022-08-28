@@ -57,7 +57,7 @@ This means that if an `Array` is empty, the row will be deleted.
 
 ### fromRows
 
-Create a Table from an `Array` of row `Object`s
+Create a Table from an `Array` of row `Object`s.
 
 ### unionAll
 
@@ -161,6 +161,24 @@ which greatly reduces data copying.
 Implements the SQL `LIMIT`/`OFFSET` operation.
 This reduces the number of rows to the given `LIMIT` count,
 starting from the `OFFSET` position (default 1).
+
+## Data Extraction
+
+After a pipeline has been run, the result will be a `Table` object.
+There are some convenience methods defined to extract data as JavaScript objects.
+
+### toRows
+
+Creates an `Array` of row `Object`s from a Table.
+Note that the rows will be the selected rows only.
+
+### getColumn
+
+Creates an array of the selected data from the column of the given name:
+
+```js
+table.getColumn("First Name");
+```
 
 ## Apps Script Operations
 
