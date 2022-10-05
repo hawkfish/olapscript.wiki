@@ -274,7 +274,7 @@ Using this syntax in a pipeline would look like this:
 
 ```js
 # Input table with ID, First, Last
-const vfl = Table.fromSheet(loadSheet_("VFL"));
+const ifl = Table.fromSheet(loadSheet_("VFL"));
 
 # Input table with First, Last, Email
 const fle = Table.fromSheet(loadSheet_("FLE"));
@@ -283,6 +283,6 @@ const fle = Table.fromSheet(loadSheet_("FLE"));
 const out = loadSheet_("Output Sheet", true);
 
 # Join the tables using a multiple key comparison
-vfl.equiJoin(fle, '"First" = "First" AND "Last" = "Last"')
+ifl.equiJoin(fle, '"First" = "First" AND "Last" = "Last"')
   .toSheet(out)
 ```
