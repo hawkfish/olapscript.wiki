@@ -273,13 +273,13 @@ customerName IS NOT DISTINCT FROM customer -- Key comparisons with NULL equality
 Using this syntax in a pipeline would look like this:
 
 ```js
-# Input table with VanID, First, Last
+# Input table with ID, First, Last
 const vfl = Table.fromSheet(loadSheet_("VFL"));
 
 # Input table with First, Last, Email
 const fle = Table.fromSheet(loadSheet_("FLE"));
 
-# Output table with VanID, First, Last, Email
+# Output table with ID, First, Last, Email
 const out = loadSheet_("Output Sheet", true);
 
 # Join the tables using a multiple key comparison
