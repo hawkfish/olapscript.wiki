@@ -268,3 +268,21 @@ There are two comparison types that can be used in equi-joins:
 fk = pk -- Single key comparison
 lastName = last AND firstName = first -- Multiple key comparisons
 customerName IS NOT DISTINCT FROM customer -- Key comparisons with NULL equality.
+```
+
+Using this syntax in a pipeline would look like this:
+
+```js
+# Input table with VanID, First, Last
+const vfl = Table.fromSheet(loadSheet_("VFL"));
+
+# Input table with First, Last, Email
+const fle = Table.fromSheet(loadSheet_("FLE"));
+
+# Output table with VanID, First, Last, Email
+const out = loadSheet_("Output Sheet", true);
+
+# Join the tables using a multiple key comparison
+vfl.equiJoin(fle, '"First" = "First" AND "Last" = "Last"')
+  .toSheet(out)
+```
