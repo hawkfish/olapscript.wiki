@@ -274,7 +274,7 @@ Using this syntax in a pipeline would look like this:
 
 ```js
 # Input table with ID, First, Last
-const ifl = Table.fromSheet(loadSheet_("VFL"));
+const ifl = Table.fromSheet(loadSheet_("IFL"));
 
 # Input table with First, Last, Email
 const fle = Table.fromSheet(loadSheet_("FLE"));
